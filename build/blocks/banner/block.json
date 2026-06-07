@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/banner",
+  "version": "1.0.0",
+  "title": "Banner",
+  "category": "nikocrow",
+  "icon": "cover-image",
+  "description": "Full-width cyberpunk banner with image/YouTube background, configurable overlay opacity and InnerBlocks content area.",
+  "keywords": [
+    "banner",
+    "cover",
+    "hero",
+    "background",
+    "overlay",
+    "nikocrow"
+  ],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "nikocrow-blocks-editor",
+  "editorStyle": "nikocrow-blocks-editor-style",
+  "style": "nikocrow-blocks-style",
+  "attributes": {
+    "backgroundType": {
+      "type": "string",
+      "default": "none"
+    },
+    "backgroundUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundId": {
+      "type": "integer",
+      "default": 0
+    },
+    "overlayColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "overlayOpacity": {
+      "type": "integer",
+      "default": 50
+    },
+    "useCustomHeight": {
+      "type": "boolean",
+      "default": true
+    },
+    "minHeight": {
+      "type": "integer",
+      "default": 480
+    },
+    "contentAlign": {
+      "type": "string",
+      "default": "center"
+    },
+    "verticalAlign": {
+      "type": "string",
+      "default": "center"
+    }
+  },
+  "supports": {
+    "html": false
+  }
+}

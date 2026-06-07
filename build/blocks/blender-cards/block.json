@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/blender-cards",
+  "version": "1.0.0",
+  "title": "Blender Cards",
+  "category": "nikocrow",
+  "icon": "video-alt3",
+  "description": "Grid of media cards with local video, YouTube, or GIF backgrounds — for showcasing Blender / 3D / motion work.",
+  "keywords": ["blender", "3d", "video", "motion", "gif", "portfolio", "nikocrow"],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "editorStyle": "file:./editor.css",
+  "render": "file:./render.php",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "3D & Motion Work"
+    },
+    "subLabel": {
+      "type": "string",
+      "default": "Blender & motion design projects"
+    },
+    "columns": {
+      "type": "integer",
+      "default": 3
+    },
+    "cards": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "id":             { "type": "string" },
+          "title":          { "type": "string" },
+          "description":    { "type": "string" },
+          "tag":            { "type": "string" },
+          "mediaType":      { "type": "string" },
+          "mediaUrl":       { "type": "string" },
+          "mediaId":        { "type": "integer" },
+          "overlayOpacity": { "type": "integer" },
+          "link":           { "type": "string" }
+        }
+      }
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  }
+}

@@ -1,0 +1,480 @@
+/* ═══════════════════════════════════════════════════════════════
+   NikoCrow — GitHub Contributions Block  (cyberpunk heatmap)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── CSS custom properties ─────────────────────────────────────── */
+.nk-gh-contributions {
+	--nk-ghc-bg:          #06090f;
+	--nk-ghc-bg-inner:    #0a0e1a;
+	--nk-ghc-border:      rgba(0, 255, 200, 0.2);
+	--nk-ghc-glow:        rgba(0, 255, 200, 0.06);
+	--nk-ghc-accent:      #00ffc8;
+	--nk-ghc-accent-dim:  rgba(0, 255, 200, 0.45);
+	--nk-ghc-text:        rgba(0, 255, 200, 0.7);
+	--nk-ghc-text-dim:    rgba(0, 255, 200, 0.3);
+	--nk-ghc-red:         rgba(255, 30, 80, 0.9);
+	--nk-ghc-cell-min:    11px; /* minimum cell size before scroll kicks in */
+	--nk-ghc-cell-gap:    3px;
+	--nk-ghc-days-w:      30px;
+	--nk-ghc-body-gap:    6px;  /* gap between day labels and grid */
+
+	/* Contribution levels */
+	--nk-ghc-l0: rgba(255, 255, 255, 0.04);
+	--nk-ghc-l1: #0d3d2e;
+	--nk-ghc-l2: #0b6b4a;
+	--nk-ghc-l3: #00c896;
+	--nk-ghc-l4: #00ffc8;
+}
+
+/* ── Section wrapper ───────────────────────────────────────────── */
+.nk-gh-contributions {
+	padding-block: 4rem;
+}
+
+/* ── Container: dark panel with neon border, flex row ─────────── */
+.nk-ghc__container {
+	position:      relative;
+	display:       flex;
+	align-items:   stretch;
+	background:    var(--nk-ghc-bg);
+	border:        1px solid var(--nk-ghc-border);
+	border-radius: 4px;
+	box-shadow:
+		0 0 0 1px var(--nk-ghc-glow),
+		0 0 32px var(--nk-ghc-glow),
+		inset 0 0 60px rgba(0, 255, 200, 0.02);
+	overflow: hidden;
+}
+
+/* ── Animated scanline ─────────────────────────────────────────── */
+.nk-ghc__scanline {
+	position:    absolute;
+	inset-inline: 0;
+	top:         -2px;
+	height:      2px;
+	background:  linear-gradient(
+		90deg,
+		transparent 0%,
+		rgba(0, 255, 200, 0.1) 40%,
+		rgba(0, 255, 200, 0.22) 50%,
+		rgba(0, 255, 200, 0.1) 60%,
+		transparent 100%
+	);
+	animation:      nk-ghc-scan 7s linear infinite;
+	pointer-events: none;
+	z-index:        10;
+}
+@keyframes nk-ghc-scan {
+	0%   { top: -2px; opacity: 0; }
+	4%   { opacity: 1; }
+	96%  { opacity: 1; }
+	100% { top: 100%; opacity: 0; }
+}
+
+/* ── Corner accent marks ───────────────────────────────────────── */
+.nk-ghc__corner {
+	position:       absolute;
+	width:          14px;
+	height:         14px;
+	z-index:        2;
+	pointer-events: none;
+}
+.nk-ghc__corner--tl { top: -1px;    left: -1px;  border-top: 2px solid var(--nk-ghc-accent); border-left:   2px solid var(--nk-ghc-accent); }
+.nk-ghc__corner--tr { top: -1px;    right: -1px; border-top: 2px solid var(--nk-ghc-accent); border-right:  2px solid var(--nk-ghc-accent); }
+.nk-ghc__corner--bl { bottom: -1px; left: -1px;  border-bottom: 2px solid var(--nk-ghc-accent); border-left:  2px solid var(--nk-ghc-accent); }
+.nk-ghc__corner--br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--nk-ghc-accent); border-right: 2px solid var(--nk-ghc-accent); }
+
+/* ─────────────────────────────────────────────────────────────────
+   GRAPH SIDE  —  fills container, centers content vertically,
+                  cells grow to fill the full horizontal space
+   ───────────────────────────────────────────────────────────────── */
+.nk-ghc__graph-section {
+	flex:           1;
+	min-width:      0;
+	display:        flex;
+	flex-direction: column;
+	justify-content: center;   /* vertically center the graph */
+	padding:        24px 20px 20px 24px;
+	overflow-x:     auto;      /* scroll only when cells hit min-width */
+	scrollbar-width: thin;
+	scrollbar-color: var(--nk-ghc-accent-dim) transparent;
+}
+.nk-ghc__graph-section::-webkit-scrollbar { height: 3px; }
+.nk-ghc__graph-section::-webkit-scrollbar-track { background: transparent; }
+.nk-ghc__graph-section::-webkit-scrollbar-thumb {
+	background:    var(--nk-ghc-accent-dim);
+	border-radius: 2px;
+}
+
+/* ── Month labels row ──────────────────────────────────────────── */
+.nk-ghc__months {
+	display:          flex;
+	align-items:      flex-end;
+	gap:              var(--nk-ghc-body-gap); /* match body gap so columns align */
+	margin-block-end: 4px;
+}
+.nk-ghc__days-spacer {
+	width:       var(--nk-ghc-days-w);
+	flex-shrink: 0;
+}
+.nk-ghc__month-track {
+	flex:    1;          /* grow to fill remaining width */
+	display: flex;
+	gap:     var(--nk-ghc-cell-gap);
+	min-width: 0;
+}
+.nk-ghc__month-cell {
+	flex:      1;                    /* each cell = one week column */
+	min-width: var(--nk-ghc-cell-min);
+	font-size:   10px;
+	font-family: 'Courier New', Courier, monospace;
+	color:       var(--nk-ghc-text-dim);
+	white-space: nowrap;
+	overflow:    visible;
+}
+.nk-ghc__month-cell span {
+	display:        block;
+	transform:      translateX(-1px);
+	letter-spacing: 0.02em;
+}
+
+/* ── Body: day labels + grid ───────────────────────────────────── */
+.nk-ghc__body {
+	display: flex;
+	gap:     var(--nk-ghc-body-gap);
+}
+
+/* Day-of-week labels — CSS grid so rows match cell heights */
+.nk-ghc__days {
+	display:              grid;
+	grid-template-rows:   repeat(7, 1fr); /* align to dynamic cell height */
+	width:                var(--nk-ghc-days-w);
+	flex-shrink:          0;
+}
+.nk-ghc__day {
+	display:         flex;
+	align-items:     center;
+	font-size:       9px;
+	font-family:     'Courier New', Courier, monospace;
+	color:           var(--nk-ghc-text-dim);
+	text-transform:  uppercase;
+	letter-spacing:  0.04em;
+}
+
+/* ── The actual grid: fills all remaining horizontal space ─────── */
+.nk-ghc__grid {
+	flex:    1;
+	display: flex;
+	gap:     var(--nk-ghc-cell-gap);
+	min-width: 0;
+}
+.nk-ghc__col {
+	flex:           1;
+	min-width:      var(--nk-ghc-cell-min); /* trigger scroll before cells vanish */
+	display:        flex;
+	flex-direction: column;
+	gap:            var(--nk-ghc-cell-gap);
+}
+
+/* ── Individual cells — square, fill column width ──────────────── */
+.nk-ghc__cell {
+	width:         100%;    /* fill the flex column */
+	aspect-ratio:  1;       /* stay square as columns resize */
+	min-width:     0;
+	border-radius: 2px;
+	position:      relative;
+	cursor:        default;
+}
+
+/* Level colors */
+.nk-ghc__cell[data-level="0"] { background: var(--nk-ghc-l0); }
+.nk-ghc__cell[data-level="1"] { background: var(--nk-ghc-l1); }
+.nk-ghc__cell[data-level="2"] { background: var(--nk-ghc-l2); }
+.nk-ghc__cell[data-level="3"] {
+	background: var(--nk-ghc-l3);
+	box-shadow: 0 0 5px rgba(0, 200, 150, 0.35);
+}
+.nk-ghc__cell[data-level="4"] {
+	background: var(--nk-ghc-l4);
+	box-shadow: 0 0 8px rgba(0, 255, 200, 0.55), 0 0 16px rgba(0, 255, 200, 0.2);
+}
+
+/* Future placeholder cells */
+.nk-ghc__cell--future {
+	background: transparent !important;
+	box-shadow: none !important;
+	border:     1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ── Glitch animation (triggered via JS class on mouseenter) ───── */
+.nk-ghc__grid .nk-ghc__cell.is-glitching {
+	animation: nk-ghc-cell-glitch 0.38s steps(1) forwards;
+	z-index:   30;
+}
+
+@keyframes nk-ghc-cell-glitch {
+	0% {
+		transform:  scale(1);
+		box-shadow: none;
+		filter:     none;
+	}
+	8% {
+		transform:  scale(1.45) translate(-3px, 0);
+		box-shadow: 3px 0 0 var(--nk-ghc-red), -3px 0 0 var(--nk-ghc-accent);
+		filter:     brightness(2) hue-rotate(30deg);
+	}
+	17% {
+		transform:  scale(1.45) translate(3px, 1px);
+		box-shadow: -3px 0 0 var(--nk-ghc-red), 3px 0 0 var(--nk-ghc-accent);
+		filter:     brightness(1.5) hue-rotate(-60deg);
+	}
+	26% {
+		transform:  scale(1.45) translate(-1px, -1px);
+		box-shadow: 2px 0 0 var(--nk-ghc-red);
+		filter:     brightness(3) saturate(2);
+	}
+	35% {
+		transform:  scale(1.45) translate(0, 0);
+		box-shadow: none;
+		filter:     brightness(1.8);
+	}
+	44% {
+		transform:  scale(1.38) translate(1px, 0);
+		filter:     none;
+	}
+	55% {
+		transform:  scale(1.38) translate(0, 0);
+	}
+	100% {
+		transform:  scale(1.38);
+		filter:     none;
+	}
+}
+
+/* ── Tooltip ───────────────────────────────────────────────────── */
+.nk-ghc__tip {
+	position:        absolute;
+	bottom:          calc(100% + 8px);
+	left:            50%;
+	transform:       translateX(-50%);
+	background:      var(--nk-ghc-bg-inner);
+	border:          1px solid var(--nk-ghc-accent-dim);
+	color:           var(--nk-ghc-accent);
+	font-family:     'Courier New', Courier, monospace;
+	font-size:       10px;
+	line-height:     1.4;
+	padding:         4px 8px;
+	white-space:     nowrap;
+	pointer-events:  none;
+	border-radius:   3px;
+	opacity:         0;
+	transition:      opacity 0.1s ease 0.18s; /* delay so glitch settles first */
+	z-index:         100;
+	box-shadow:      0 0 12px rgba(0, 255, 200, 0.15);
+}
+.nk-ghc__tip::after {
+	content:          '';
+	position:         absolute;
+	top:              100%;
+	left:             50%;
+	transform:        translateX(-50%);
+	border:           4px solid transparent;
+	border-top-color: var(--nk-ghc-accent-dim);
+}
+.nk-ghc__grid .nk-ghc__cell:hover .nk-ghc__tip,
+.nk-ghc__grid .nk-ghc__cell.is-glitching .nk-ghc__tip {
+	opacity: 1;
+}
+
+/* ── Footer: total + legend ────────────────────────────────────── */
+.nk-ghc__footer {
+	display:          flex;
+	align-items:      center;
+	justify-content:  space-between;
+	margin-block-start: 12px;
+	gap:              12px;
+	flex-wrap:        wrap;
+}
+.nk-ghc__total {
+	font-family:    'Courier New', Courier, monospace;
+	font-size:      11px;
+	color:          var(--nk-ghc-text-dim);
+	letter-spacing: 0.03em;
+}
+.nk-ghc__total-count {
+	color:       var(--nk-ghc-accent);
+	font-weight: 700;
+}
+
+/* Legend: fixed-size cells regardless of grid scale */
+.nk-ghc__legend {
+	display:        flex;
+	align-items:    center;
+	gap:            3px;
+	font-family:    'Courier New', Courier, monospace;
+	font-size:      9px;
+	color:          var(--nk-ghc-text-dim);
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+.nk-ghc__legend span { padding-inline: 4px; }
+.nk-ghc__legend .nk-ghc__cell {
+	width:        12px;
+	height:       12px;
+	aspect-ratio: unset; /* fixed size, don't flex-scale */
+	flex-shrink:  0;
+	cursor:       default;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STATS PANEL  (right side)
+   ───────────────────────────────────────────────────────────────── */
+.nk-ghc__stats {
+	width:           160px;
+	flex-shrink:     0;
+	display:         flex;
+	flex-direction:  column;
+	justify-content: center;
+	gap:             16px;
+	padding:         24px 20px;
+	border-left:     1px solid rgba(0, 255, 200, 0.1);
+	background:      linear-gradient(270deg, rgba(0, 255, 200, 0.02) 0%, transparent 100%);
+}
+
+.nk-ghc__stats-header {
+	font-family:    'Courier New', Courier, monospace;
+	font-size:      9px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color:          var(--nk-ghc-accent-dim);
+	margin-block-end: -4px;
+}
+
+.nk-ghc__stat {
+	display:        flex;
+	flex-direction: column;
+	gap:            4px;
+}
+.nk-ghc__stat-label {
+	font-family:    'Courier New', Courier, monospace;
+	font-size:      9px;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color:          var(--nk-ghc-text-dim);
+}
+.nk-ghc__stat-value {
+	font-family:    'Courier New', Courier, monospace;
+	font-size:      20px;
+	font-weight:    700;
+	color:          var(--nk-ghc-accent);
+	line-height:    1;
+	letter-spacing: -0.02em;
+	text-shadow:    0 0 12px rgba(0, 255, 200, 0.4);
+}
+.nk-ghc__stat-value small {
+	font-size:      10px;
+	font-weight:    400;
+	color:          var(--nk-ghc-text-dim);
+	letter-spacing: 0.04em;
+}
+
+/* Progress bar */
+.nk-ghc__stat-bar {
+	height:        3px;
+	background:    rgba(255, 255, 255, 0.06);
+	border-radius: 2px;
+	overflow:      hidden;
+	position:      relative;
+}
+.nk-ghc__stat-bar::after {
+	content:       '';
+	position:      absolute;
+	inset-block:   0;
+	left:          0;
+	width:         var(--bar-pct, 0%);
+	background:    var(--nk-ghc-accent);
+	border-radius: 2px;
+	box-shadow:    0 0 6px rgba(0, 255, 200, 0.5);
+	transition:    width 1s ease;
+}
+
+/* Day-of-week dots */
+.nk-ghc__stat-dots {
+	display:           flex;
+	gap:               3px;
+	margin-block-start: 2px;
+}
+.nk-ghc__stat-dot {
+	width:         8px;
+	height:        8px;
+	border-radius: 1px;
+	background:    rgba(255, 255, 255, 0.06);
+	flex-shrink:   0;
+}
+.nk-ghc__stat-dot.is-active {
+	background: var(--nk-ghc-accent);
+	box-shadow: 0 0 5px rgba(0, 255, 200, 0.5);
+}
+
+.nk-ghc__stats-divider {
+	height:      1px;
+	background:  rgba(0, 255, 200, 0.1);
+	margin-block: -4px;
+}
+
+.nk-ghc__stats-link {
+	font-family:     'Courier New', Courier, monospace;
+	font-size:       10px;
+	color:           var(--nk-ghc-text-dim);
+	text-decoration: none;
+	letter-spacing:  0.04em;
+	transition:      color 0.2s ease;
+}
+.nk-ghc__stats-link:hover { color: var(--nk-ghc-accent); }
+
+/* ── Error / empty states ──────────────────────────────────────── */
+.nk-ghc__error {
+	padding:       16px 20px;
+	background:    rgba(255, 30, 80, 0.06);
+	border:        1px solid rgba(255, 30, 80, 0.3);
+	border-radius: 4px;
+	color:         rgba(255, 100, 120, 0.85);
+	font-family:   'Courier New', Courier, monospace;
+	font-size:     12px;
+}
+.nk-gh-contributions--empty {
+	color:       var(--nk-ghc-text-dim);
+	font-family: 'Courier New', Courier, monospace;
+	font-size:   12px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────────────────────────── */
+@media ( max-width: 768px ) {
+	.nk-ghc__container {
+		flex-direction: column;
+	}
+
+	/* On mobile: fixed cell size so the grid scrolls horizontally */
+	.nk-ghc__col      { min-width: 14px; flex: none; width: 14px; }
+	.nk-ghc__cell     { width: 14px; height: 14px; aspect-ratio: unset; }
+	.nk-ghc__month-cell { flex: none; width: 14px; }
+
+	.nk-ghc__stats {
+		width:           100%;
+		border-left:     none;
+		border-top:      1px solid rgba(0, 255, 200, 0.1);
+		flex-direction:  row;
+		flex-wrap:       wrap;
+		background:      none;
+		gap:             12px;
+		justify-content: flex-start;
+		padding-block-start: 16px;
+	}
+
+	.nk-ghc__stats-header { flex-basis: 100%; margin-block-end: 0; }
+	.nk-ghc__stats-divider { display: none; }
+	.nk-ghc__stat          { flex: 1; min-width: 100px; }
+	.nk-ghc__stats-link    { flex-basis: 100%; }
+}

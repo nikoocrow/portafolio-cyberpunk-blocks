@@ -1,0 +1,101 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/pricing-plans",
+  "version": "1.0.0",
+  "title": "Pricing Plans",
+  "category": "nikocrow",
+  "icon": "products",
+  "description": "Cyberpunk pricing section with editable service plans and CTA buttons.",
+  "keywords": ["pricing", "plans", "services", "cta", "nikocrow", "cyberpunk"],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "// HOURLY RATES_"
+    },
+    "heading": {
+      "type": "string",
+      "default": "RATES & SERVICES"
+    },
+    "subtext": {
+      "type": "string",
+      "default": "Competitive dev rates · $15–$25 /hr · No hidden fees · Available for remote work"
+    },
+    "plans": {
+      "type": "array",
+      "default": [
+        {
+          "id": "plan-1",
+          "name": "WP Maintenance",
+          "price": "15",
+          "priceNote": "from",
+          "pricePeriod": "/hr",
+          "description": "WordPress upkeep — updates, backups, security patches and uptime monitoring.",
+          "features": "WP & plugin updates,Weekly backup,Security scanning,Uptime monitoring,WhatsApp support",
+          "badge": "",
+          "featured": false,
+          "buttonLabel": "Hire me",
+          "buttonUrl": "#contact",
+          "telegramParam": "maintenance",
+          "accentColor": "#00ffc8"
+        },
+        {
+          "id": "plan-2",
+          "name": "Web Development",
+          "price": "20",
+          "priceNote": "from",
+          "pricePeriod": "/hr",
+          "description": "Landing pages, multi-page sites and WordPress theme development — responsive and SEO-ready.",
+          "features": "Responsive design,Custom WordPress theme,On-Page SEO,Contact forms,2 revision rounds",
+          "badge": "Popular",
+          "featured": true,
+          "buttonLabel": "Hire me",
+          "buttonUrl": "#contact",
+          "telegramParam": "webdev",
+          "accentColor": "#7b5fff"
+        },
+        {
+          "id": "plan-3",
+          "name": "AI & Automation",
+          "price": "25",
+          "priceNote": "from",
+          "pricePeriod": "/hr",
+          "description": "AI-powered features, n8n workflows, Claude API integrations and generative pipelines.",
+          "features": "Claude / OpenAI API,n8n workflows,Chatbot development,ComfyUI pipelines,Post-launch support",
+          "badge": "Premium",
+          "featured": false,
+          "buttonLabel": "Hire me",
+          "buttonUrl": "#contact",
+          "telegramParam": "automation",
+          "accentColor": "#ff2d78"
+        }
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "id":          { "type": "string" },
+          "name":        { "type": "string" },
+          "price":       { "type": "string" },
+          "priceNote":   { "type": "string" },
+          "pricePeriod": { "type": "string" },
+          "description": { "type": "string" },
+          "features":    { "type": "string" },
+          "badge":       { "type": "string" },
+          "featured":    { "type": "boolean" },
+          "buttonLabel":   { "type": "string" },
+          "buttonUrl":     { "type": "string" },
+          "telegramParam": { "type": "string" },
+          "accentColor":   { "type": "string" }
+        }
+      }
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  }
+}

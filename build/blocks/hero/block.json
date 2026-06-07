@@ -1,0 +1,98 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/hero",
+  "version": "1.0.0",
+  "title": "NikoCrow Hero",
+  "category": "nikocrow",
+  "icon": "cover-image",
+  "description": "Full-viewport cyberpunk hero section with glitch effects, profile card, and CTA buttons.",
+  "keywords": [
+    "hero",
+    "nikocrow",
+    "cyberpunk",
+    "portfolio"
+  ],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "nikocrow-blocks-editor",
+  "editorStyle": "nikocrow-blocks-editor-style",
+  "style": "nikocrow-blocks-style",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Portfolio"
+    },
+    "heading": {
+      "type": "string",
+      "default": "NIKOCROW\nPORTFOLIO"
+    },
+    "subtext": {
+      "type": "string",
+      "default": "// Enter the grid. Explore the work."
+    },
+    "ctaPrimaryLabel": {
+      "type": "string",
+      "default": "View Work"
+    },
+    "ctaPrimaryUrl": {
+      "type": "string",
+      "default": "#projects"
+    },
+    "ctaSecondaryLabel": {
+      "type": "string",
+      "default": "Watch Trailer"
+    },
+    "ctaSecondaryUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundType": {
+      "type": "string",
+      "default": "video",
+      "enum": [
+        "video",
+        "youtube",
+        "image",
+        "none"
+      ]
+    },
+    "backgroundUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "profileName": {
+      "type": "string",
+      "default": "NICOLAS CASTRO"
+    },
+    "profilePhoto": {
+      "type": "integer",
+      "default": 0
+    },
+    "profilePhotoUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "profileLabels": {
+      "type": "array",
+      "default": [
+        "Operator",
+        "Netrunner",
+        "Dev"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "connectionLabel": {
+      "type": "string",
+      "default": "Connection 541/44.11"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "alignWide": false
+  }
+}

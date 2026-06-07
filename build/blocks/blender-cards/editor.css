@@ -1,0 +1,100 @@
+/* ═══════════════════════════════════════════════
+   NikoCrow — Blender Cards  (editor styles)
+   ═══════════════════════════════════════════════ */
+
+/* ── Canvas wrapper ──────────────────────────── */
+.nkb-bc-editor {
+	background: #0a0010;
+	border: 1px solid rgba( 0, 255, 200, 0.25 );
+	border-radius: 2px;
+	padding: 24px;
+}
+
+/* ── Section header preview ──────────────────── */
+.nkb-bc-editor__head {
+	margin-bottom: 24px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid rgba( 0, 255, 200, 0.12 );
+}
+.nkb-bc-editor__label {
+	display: block;
+	font-family: 'Courier New', monospace;
+	font-size: 11px;
+	color: #00ffc8;
+	letter-spacing: 0.08em;
+	margin-bottom: 6px;
+}
+.nkb-bc-editor__h2 {
+	color: #fff !important;
+	font-size: 22px !important;
+	margin: 0 0 4px !important;
+}
+.nkb-bc-editor__sub {
+	color: rgba( 255, 255, 255, 0.45 ) !important;
+	font-size: 13px !important;
+	margin: 0 !important;
+}
+
+/* ── Individual card editor ──────────────────── */
+.nkb-bc-card-wrap {
+	background: #140026;
+	border: 1px solid rgba( 0, 255, 200, 0.2 );
+	border-radius: 2px;
+	padding: 16px;
+	margin-bottom: 12px;
+}
+
+.nkb-bc-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 14px;
+}
+
+.nkb-bc-card-num {
+	font-family: 'Courier New', monospace;
+	font-size: 11px;
+	color: #00ffc8;
+	letter-spacing: 0.08em;
+}
+
+/* Override WP component colors inside dark canvas */
+.nkb-bc-card-wrap .components-base-control__label,
+.nkb-bc-card-wrap .components-input-control__label {
+	color: rgba( 255, 255, 255, 0.65 ) !important;
+}
+.nkb-bc-card-wrap .components-text-control__input,
+.nkb-bc-card-wrap .components-textarea-control__input,
+.nkb-bc-card-wrap .components-select-control__input {
+	background: #0a0010 !important;
+	color: #fff !important;
+	border-color: rgba( 0, 255, 200, 0.2 ) !important;
+}
+.nkb-bc-card-wrap .components-range-control__number {
+	background: #0a0010;
+	color: #fff;
+}
+
+/* ── Media row ───────────────────────────────── */
+.nkb-bc-media-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+.nkb-bc-media-name {
+	font-family: 'Courier New', monospace;
+	font-size: 11px;
+	color: #00ffc8;
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ── Add card button area ─────────────────────── */
+.nkb-bc-add-wrap {
+	margin-top: 16px;
+	display: flex;
+	justify-content: center;
+}

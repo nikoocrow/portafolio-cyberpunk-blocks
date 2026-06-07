@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/recent-projects",
+  "version": "1.0.0",
+  "title": "Recent Projects",
+  "category": "nikocrow",
+  "icon": "portfolio",
+  "description": "Portfolio projects grid powered by the nk_project CPT. Dynamic block — rendered server-side.",
+  "keywords": [
+    "projects",
+    "portfolio",
+    "nikocrow"
+  ],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "nikocrow-blocks-editor",
+  "editorStyle": "nikocrow-blocks-editor-style",
+  "style": "nikocrow-blocks-style",
+  "render": "file:./render.php",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Recent Projects"
+    },
+    "subLabel": {
+      "type": "string",
+      "default": "Selected work"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 4
+    },
+    "taxonomy": {
+      "type": "string",
+      "default": ""
+    },
+    "showViewAll": {
+      "type": "boolean",
+      "default": false
+    },
+    "viewAllUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/ai-chat",
+  "version": "1.0.0",
+  "title": "NikoCrow AI Chat",
+  "category": "nikocrow",
+  "icon": "format-chat",
+  "description": "Three.js particle avatar + cyberpunk chat UI. States: idle, thinking, talking. Audio-reactive particles. Claude AI backend ready.",
+  "keywords": ["ai", "chat", "threejs", "particles", "avatar", "nikocrow", "claude"],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "align": ["full"],
+    "alignWide": false
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  }
+}

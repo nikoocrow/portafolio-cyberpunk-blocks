@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/developer-stack",
+  "version": "1.0.0",
+  "title": "Developer Stack",
+  "category": "nikocrow",
+  "icon": "editor-code",
+  "description": "Skills grid powered by the nk_stack_item CPT. Dynamic block — rendered server-side.",
+  "keywords": [
+    "skills",
+    "stack",
+    "devicon",
+    "nikocrow"
+  ],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "nikocrow-blocks-editor",
+  "editorStyle": "nikocrow-blocks-editor-style",
+  "style": "nikocrow-blocks-style",
+  "render": "file:./render.php",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "WordPress Developer Stack"
+    },
+    "subLabel": {
+      "type": "string",
+      "default": "Technologies I use every day"
+    },
+    "columns": {
+      "type": "integer",
+      "default": 7
+    },
+    "limit": {
+      "type": "integer",
+      "default": 0
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/contact-cta",
+  "version": "1.0.0",
+  "title": "NikoCrow Contact CTA",
+  "category": "nikocrow",
+  "icon": "email",
+  "description": "Sección de contacto cyberpunk con botón que abre un formulario en popup modal.",
+  "keywords": [
+    "contact",
+    "nikocrow",
+    "cyberpunk",
+    "form",
+    "modal"
+  ],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "nikocrow-blocks-editor",
+  "editorStyle": "nikocrow-blocks-editor-style",
+  "style": "nikocrow-blocks-style",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "// READY TO CONNECT?"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Let's Work\nTogether"
+    },
+    "subtext": {
+      "type": "string",
+      "default": "Available for freelance projects — full-stack, WordPress & AI integrations."
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": "CONTACT ME"
+    },
+    "formTitle": {
+      "type": "string",
+      "default": "// INITIATING CONTACT_"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "alignWide": false
+  }
+}

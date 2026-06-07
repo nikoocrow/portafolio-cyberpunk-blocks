@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/brand-marquee",
+  "version": "1.0.0",
+  "title": "Brand Marquee",
+  "category": "nikocrow",
+  "icon": "slides",
+  "description": "Infinite scrolling marquee of company logos — cyberpunk signal-stream style.",
+  "keywords": [
+    "marquee",
+    "logos",
+    "brands",
+    "clients",
+    "scroll",
+    "cyberpunk",
+    "nikocrow"
+  ],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "nikocrow-blocks-editor",
+  "editorStyle": "nikocrow-blocks-editor-style",
+  "style": "nikocrow-blocks-style",
+  "attributes": {
+    "logos": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "label": {
+      "type": "string",
+      "default": "// trusted_partners — companies I've worked with"
+    },
+    "speed": {
+      "type": "integer",
+      "default": 35
+    },
+    "direction": {
+      "type": "string",
+      "default": "left"
+    },
+    "logoHeight": {
+      "type": "integer",
+      "default": 50
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  }
+}

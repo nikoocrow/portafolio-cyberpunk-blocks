@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/cta-button",
+  "version": "1.0.0",
+  "title": "CTA Button",
+  "category": "nikocrow",
+  "icon": "button",
+  "description": "Cyberpunk CTA button — hero style. Configure label, URL, blank-target and alignment.",
+  "keywords": [
+    "button",
+    "cta",
+    "link",
+    "cyberpunk",
+    "nikocrow"
+  ],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "nikocrow-blocks-editor",
+  "editorStyle": "nikocrow-blocks-editor-style",
+  "style": "nikocrow-blocks-style",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "Get in touch"
+    },
+    "url": {
+      "type": "string",
+      "default": ""
+    },
+    "newTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "justify": {
+      "type": "string",
+      "default": "left"
+    }
+  },
+  "supports": {
+    "html": false
+  }
+}

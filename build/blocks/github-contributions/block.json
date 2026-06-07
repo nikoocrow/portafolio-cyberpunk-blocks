@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/github-contributions",
+  "version": "1.0.0",
+  "title": "GitHub Contributions",
+  "category": "nikocrow",
+  "icon": "chart-area",
+  "description": "Cyberpunk-styled GitHub contribution heatmap. Fetches public contribution data and renders a glowing neon grid calendar.",
+  "keywords": ["github", "contributions", "heatmap", "cyberpunk", "nikocrow", "activity"],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "username": {
+      "type": "string",
+      "default": "nikoocrow"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Code Activity"
+    },
+    "subLabel": {
+      "type": "string",
+      "default": "github contributions"
+    }
+  }
+}

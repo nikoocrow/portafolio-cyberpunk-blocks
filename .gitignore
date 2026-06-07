@@ -16,9 +16,6 @@ yarn.lock
 *.swp
 *.swo
 
-# Build (generado por wp-scripts, no se versiona)
-build/
-
 # Claude Code
 .claude/
 

@@ -1,0 +1,528 @@
+/* ══════════════════════════════════════════════════════════
+   nikocrow/pricing-plans — Cyberpunk Pricing Section
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Section wrapper ─────────────────────────────────────── */
+.nk-pricing {
+	position: relative;
+	padding: 5rem 2rem 6rem;
+	background: var(--bg, #0a0b0d);
+	overflow: hidden;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.nk-pricing.alignfull {
+	width: 100vw;
+	max-width: 100vw;
+	position: relative;
+	left: 50%;
+	margin-left: -50vw;
+	margin-right: -50vw;
+}
+
+/* ── Scanlines overlay ───────────────────────────────────── */
+.nk-pricing__scanlines {
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		0deg,
+		transparent,
+		transparent 3px,
+		rgba(0, 255, 200, 0.015) 3px,
+		rgba(0, 255, 200, 0.015) 4px
+	);
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* ── Radial glow ─────────────────────────────────────────── */
+.nk-pricing__glow {
+	position: absolute;
+	top: -200px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 1000px;
+	height: 800px;
+	border-radius: 50%;
+	background: radial-gradient(
+		ellipse,
+		rgba(123, 95, 255, 0.1) 0%,
+		rgba(0, 255, 200, 0.04) 50%,
+		transparent 70%
+	);
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* ── Section header ──────────────────────────────────────── */
+.nk-pricing__header {
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	max-width: 680px;
+	margin: 0 auto 4rem;
+}
+
+.nk-pricing__eyebrow {
+	display: inline-block;
+	font-family: 'Share Tech Mono', 'Courier New', monospace;
+	font-size: 0.68rem;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: var(--neon, #00ffc8);
+	margin-bottom: 0.75rem;
+	opacity: 0.8;
+}
+
+.nk-pricing__heading {
+	font-family: 'Orbitron', sans-serif;
+	font-size: clamp(1.8rem, 4.5vw, 3rem);
+	font-weight: 900;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #fff;
+	margin: 0 0 0.75rem;
+	text-shadow:
+		0 0 30px rgba(0, 255, 200, 0.5),
+		0 0 80px rgba(0, 255, 200, 0.2);
+	line-height: 1.05;
+}
+
+.nk-pricing__subtext {
+	font-family: 'Share Tech Mono', 'Courier New', monospace;
+	color: var(--muted, rgba(255, 255, 255, 0.4));
+	font-size: 0.82rem;
+	letter-spacing: 0.06em;
+	margin: 0 0 1.5rem;
+	line-height: 1.7;
+}
+
+.nk-pricing__header-line {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	justify-content: center;
+}
+
+.nk-pricing__header-line::before,
+.nk-pricing__header-line::after {
+	content: '';
+	flex: 1;
+	max-width: 100px;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.35), transparent);
+}
+
+/* ── Plans grid ──────────────────────────────────────────── */
+.nk-pricing__grid {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.5rem;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 1rem 1rem 2rem;
+	align-items: start;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.nk-pricing__card {
+	position: relative;
+	background: var(--bg2, rgba(15, 16, 20, 0.85));
+	border: 1px solid var(--border, rgba(0, 255, 200, 0.1));
+	backdrop-filter: blur(12px);
+	transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Top accent bar */
+.nk-pricing__card::before {
+	content: '';
+	display: block;
+	height: 3px;
+	background: var(--pp-accent, var(--neon, #00ffc8));
+	width: 100%;
+	opacity: 0.7;
+	transition: opacity 0.3s;
+}
+
+.nk-pricing__card:hover {
+	border-color: var(--pp-accent, var(--neon, #00ffc8));
+	transform: translateY(-6px);
+	box-shadow:
+		0 20px 40px rgba(0, 0, 0, 0.4),
+		0 0 0 1px var(--pp-accent, var(--neon, #00ffc8)),
+		0 0 30px color-mix(in srgb, var(--pp-accent, #00ffc8) 20%, transparent);
+}
+
+.nk-pricing__card:hover::before {
+	opacity: 1;
+}
+
+/* Featured card — elevated */
+.nk-pricing__card--featured {
+	border-color: var(--pp-accent, var(--neon3, #7b5fff));
+	background: rgba(18, 12, 36, 0.92);
+	transform: translateY(-12px);
+	box-shadow:
+		0 30px 60px rgba(0, 0, 0, 0.5),
+		0 0 0 1px var(--pp-accent, var(--neon3, #7b5fff)),
+		0 0 50px color-mix(in srgb, var(--pp-accent, #7b5fff) 25%, transparent);
+}
+
+.nk-pricing__card--featured::before {
+	opacity: 1;
+	height: 4px;
+}
+
+.nk-pricing__card--featured:hover {
+	transform: translateY(-18px);
+	box-shadow:
+		0 40px 70px rgba(0, 0, 0, 0.5),
+		0 0 0 1px var(--pp-accent, var(--neon3, #7b5fff)),
+		0 0 60px color-mix(in srgb, var(--pp-accent, #7b5fff) 35%, transparent);
+}
+
+/* Featured glow blob */
+.nk-pricing__featured-glow {
+	position: absolute;
+	top: -80px;
+	right: -80px;
+	width: 260px;
+	height: 260px;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		color-mix(in srgb, var(--pp-accent, #7b5fff) 18%, transparent),
+		transparent 65%
+	);
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* ── Card body ───────────────────────────────────────────── */
+.nk-pricing__card-body {
+	position: relative;
+	z-index: 1;
+	padding: 1.75rem 1.75rem 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	flex: 1;
+}
+
+/* ── Badge ───────────────────────────────────────────────── */
+.nk-pricing__badge {
+	display: inline-block;
+	align-self: flex-start;
+	padding: 3px 10px;
+	background: var(--pp-accent, var(--neon, #00ffc8));
+	color: var(--bg, #0a0b0d);
+	font-family: 'Orbitron', sans-serif;
+	font-size: 0.55rem;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	line-height: 1.6;
+	clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+/* ── Plan name ───────────────────────────────────────────── */
+.nk-pricing__plan-name {
+	margin: 0;
+	font-family: 'Orbitron', sans-serif;
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--pp-accent, var(--neon, #00ffc8));
+	line-height: 1.3;
+}
+
+/* ── Price block ─────────────────────────────────────────── */
+.nk-pricing__price-block {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nk-pricing__price-note {
+	font-family: 'Share Tech Mono', 'Courier New', monospace;
+	font-size: 0.62rem;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.3);
+}
+
+.nk-pricing__price-row {
+	display: flex;
+	align-items: flex-start;
+	line-height: 1;
+}
+
+.nk-pricing__currency {
+	font-family: 'Orbitron', sans-serif;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--pp-accent, var(--neon, #00ffc8));
+	margin-top: 0.35rem;
+	margin-right: 2px;
+	opacity: 0.8;
+}
+
+.nk-pricing__amount {
+	font-family: 'Orbitron', sans-serif;
+	font-size: 3.4rem;
+	font-weight: 900;
+	color: #fff;
+	line-height: 1;
+	letter-spacing: -2px;
+	text-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+}
+
+.nk-pricing__period {
+	font-family: 'Share Tech Mono', 'Courier New', monospace;
+	font-size: 0.75rem;
+	color: rgba(255, 255, 255, 0.3);
+	align-self: flex-end;
+	padding-bottom: 6px;
+	margin-left: 3px;
+	letter-spacing: 0.05em;
+}
+
+/* ── Description ─────────────────────────────────────────── */
+.nk-pricing__desc {
+	margin: 0;
+	font-size: 0.8rem;
+	color: rgba(255, 255, 255, 0.45);
+	line-height: 1.7;
+}
+
+/* ── Features list ───────────────────────────────────────── */
+.nk-pricing__features {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	flex: 1;
+}
+
+.nk-pricing__feature {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	font-size: 0.78rem;
+	color: rgba(255, 255, 255, 0.55);
+	line-height: 1.5;
+}
+
+.nk-pricing__feature-bullet {
+	color: var(--pp-accent, var(--neon, #00ffc8));
+	font-size: 0.6rem;
+	flex-shrink: 0;
+	margin-top: 0.22rem;
+	opacity: 0.8;
+}
+
+/* ── CTA Button ──────────────────────────────────────────── */
+.nk-pricing__btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.8rem 1.5rem;
+	border: 1px solid var(--pp-accent, var(--wirestrong, rgba(0,255,200,0.30)));
+	color: var(--pp-accent, var(--neon, #00ffc8));
+	background: transparent;
+	font-family: 'Orbitron', sans-serif;
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	text-decoration: none;
+	clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+	transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
+	margin-top: 0.5rem;
+}
+
+.nk-pricing__btn:hover {
+	background: var(--pp-accent, var(--neon, #00ffc8));
+	color: var(--bg, #0a0b0d);
+	box-shadow: 0 0 30px rgba(0, 255, 200, 0.5);
+	transform: translateY(-2px);
+	text-decoration: none;
+}
+
+/* Featured plan — solid filled button */
+.nk-pricing__btn--solid {
+	background: var(--pp-accent, var(--neon, #00ffc8));
+	color: var(--bg, #0a0b0d);
+	box-shadow: 0 0 30px rgba(0, 255, 200, 0.5);
+}
+
+.nk-pricing__btn--solid:hover {
+	background: #fff;
+	color: var(--bg, #0a0b0d);
+	box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+}
+
+.nk-pricing__btn-arrow {
+	transition: transform 0.2s;
+}
+
+.nk-pricing__btn:hover .nk-pricing__btn-arrow {
+	transform: translateX(5px);
+}
+
+/* ── Cyberpunk corner ────────────────────────────────────── */
+.nk-pricing__corner {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 16px;
+	height: 16px;
+	border-right: 2px solid var(--pp-accent, var(--neon, #00ffc8));
+	border-bottom: 2px solid var(--pp-accent, var(--neon, #00ffc8));
+	opacity: 0.4;
+	pointer-events: none;
+}
+
+/* ── Empty state ─────────────────────────────────────────── */
+.nk-pricing__empty {
+	text-align: center;
+	color: rgba(255, 255, 255, 0.2);
+	font-family: 'Share Tech Mono', 'Courier New', monospace;
+	font-size: 0.82rem;
+	letter-spacing: 0.1em;
+	padding: 3rem;
+	position: relative;
+	z-index: 1;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+	.nk-pricing__grid {
+		grid-template-columns: 1fr;
+		max-width: 480px;
+	}
+
+	.nk-pricing__card--featured {
+		transform: none;
+		box-shadow:
+			0 0 0 1px var(--pp-accent, var(--neon3, #7b5fff)),
+			0 0 40px color-mix(in srgb, var(--pp-accent, #7b5fff) 20%, transparent);
+	}
+
+	.nk-pricing__card--featured:hover {
+		transform: translateY(-6px);
+	}
+}
+
+@media (max-width: 600px) {
+	.nk-pricing {
+		padding: 3rem 1rem 4rem;
+	}
+
+	.nk-pricing__amount {
+		font-size: 2.8rem;
+	}
+}
+
+/* ── Glitch on hover ─────────────────────────────────────── */
+
+/* Main RGB-split + skew burst */
+@keyframes nk-pp-glitch {
+	0%,  75%, 100% {
+		transform: none;
+		filter: none;
+	}
+	77% {
+		transform: translate(-4px, 0) skewX(-0.8deg);
+		filter:
+			drop-shadow( 4px 0 rgba(255,  45, 120, .80))
+			drop-shadow(-4px 0 rgba(  0, 255, 200, .80));
+	}
+	79% {
+		transform: translate( 3px, 1px) skewX(0.5deg);
+		filter:
+			drop-shadow(-3px 0 rgba(255,  45, 120, .65))
+			drop-shadow( 3px 0 rgba(  0, 255, 200, .65));
+	}
+	81% {
+		transform: translate(-2px, -1px);
+		filter: drop-shadow(2px 0 rgba(255, 45, 120, .40));
+	}
+	83% {
+		transform: none;
+		filter: none;
+	}
+	/* second micro-flash */
+	91% {
+		transform: translate(2px, 0);
+		filter: drop-shadow(-2px 0 rgba(0, 255, 200, .55));
+	}
+	92% {
+		transform: none;
+		filter: none;
+	}
+}
+
+/* Scan line that sweeps down the card on hover */
+@keyframes nk-pp-scan {
+	0%   { top: -4px; opacity: 0.7; }
+	85%  { opacity: 0.4; }
+	100% { top: 100%; opacity: 0; }
+}
+
+/* Apply glitch to card body (keeps card transform untouched) */
+.nk-pricing__card:hover .nk-pricing__card-body {
+	animation: nk-pp-glitch 2.5s ease-in-out infinite;
+}
+
+/* Scan line — lives inside card-body so it's clipped naturally */
+.nk-pricing__card-body {
+	overflow: hidden;
+}
+
+.nk-pricing__card-body::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -4px;
+	height: 2px;
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		var(--pp-accent, var(--neon, #00ffc8)) 40%,
+		rgba(255, 255, 255, 0.6) 50%,
+		var(--pp-accent, var(--neon, #00ffc8)) 60%,
+		transparent 100%
+	);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.nk-pricing__card:hover .nk-pricing__card-body::after {
+	animation: nk-pp-scan 1.2s linear infinite;
+}
+
+/* Reduce motion — respects user OS preference */
+@media (prefers-reduced-motion: reduce) {
+	.nk-pricing__card:hover .nk-pricing__card-body,
+	.nk-pricing__card:hover .nk-pricing__card-body::after {
+		animation: none;
+	}
+}
+
+/* ── Editor preview wrapper ──────────────────────────────── */
+.nk-pricing-editor-wrap {
+	min-height: 100px;
+}

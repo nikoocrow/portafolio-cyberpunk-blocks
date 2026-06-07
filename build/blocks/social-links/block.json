@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nikocrow/social-links",
+  "version": "1.0.0",
+  "title": "Social Links",
+  "category": "nikocrow",
+  "icon": "admin-links",
+  "description": "Row of icon buttons (GitHub, LinkedIn, etc.) with the hero clip-path shape and a glitch-on-hover effect.",
+  "keywords": [
+    "social",
+    "links",
+    "buttons",
+    "icons",
+    "github",
+    "linkedin",
+    "nikocrow"
+  ],
+  "textdomain": "nikocrow-blocks",
+  "editorScript": "nikocrow-blocks-editor",
+  "editorStyle": "nikocrow-blocks-editor-style",
+  "style": "nikocrow-blocks-style",
+  "attributes": {
+    "buttons": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "alignment": {
+      "type": "string",
+      "default": "left"
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false
+  }
+}
